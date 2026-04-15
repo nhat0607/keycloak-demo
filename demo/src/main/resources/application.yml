@@ -1,0 +1,24 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/keycloak
+    username: keycloak
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/irtech2
+
+  keycloak:
+    server-url: ${SPRING_KEYCLOAK_SERVER_URL:http://keycloak:8080}
+    realm: ${SPRING_KEYCLOAK_REALM:irtech2}
+    client-id: ${SPRING_KEYCLOAK_CLIENT_ID:Backend-keycloak-connect}
+    client-secret: ${SPRING_KEYCLOAK_CLIENT_SECRET:0Z1cwk8mWVZPmWUv83MTYJV1mgUyZR30}
+
